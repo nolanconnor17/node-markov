@@ -11,8 +11,22 @@ class MarkovMachine {
 
   /** set markov chains */
   makeChains() {
-    // TODO
+  this.chains = new Map();
+
+  for (let i = 0; i < this.words.length; i++) {
+    const word = this.words[i];
+    const nextWord = (i === this.words.length - 1)
+      ? null
+      : this.words[i + 1];
+
+    if (!this.chains.has(word)) {
+      this.chains.set(word, []);
+    }
+
+    this.chains.get(word).push(nextWord);
   }
+}
+
 
   /** return random text from chains */
   makeText(numWords = 100) {
