@@ -30,8 +30,21 @@ class MarkovMachine {
 
   /** return random text from chains */
   makeText(numWords = 100) {
-    // TODO
+  if (this.words.length === 0) return "";
+
+  const words = Array.from(this.chains.keys());
+  const output = [];
+
+  let word = words[Math.floor(Math.random() * words.length)];
+
+  while (word !== null && output.length < numWords) {
+    output.push(word);
+
+    const nextWords = this.chains.get(word);
+    word = nextWords[Math.floor(Math.random() * nextWords.length)];
   }
+
+  return output.join(" ");
 }
 
 module.exports = { MarkovMachine };
